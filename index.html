@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Responsors: where creators meet sponsors. Find sponsorship deals and brand partnerships.">
+    <meta name="theme-color" content="#150b06">
+    <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Responsors: Where Creators Meet Sponsors">
+    <meta property="og:description" content="Find sponsorship deals and brand partnerships.">
+    <title>Responsors: Where Creators Meet Sponsors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+
+    <header class="site-header">
+        <div class="bar">
+            <button type="button" class="brand" onclick="navigateTo('home')"><img src="logo/favicon.svg" alt=""> Responsors</button>
+            <nav id="nav-links" class="nav hidden" aria-label="Main">
+                <button type="button" data-nav="offers" id="nav-btn-offers" onclick="navigateTo('marketplace', 'offers')">Offers</button>
+                <button type="button" data-nav="wants" id="nav-btn-wants" onclick="navigateTo('marketplace', 'wants')">Creators</button>
+                <button type="button" data-nav="my-listings" id="nav-btn-my-listings" onclick="navigateTo('my-listings')">My listings</button>
+                <button type="button" data-nav="people" id="nav-btn-people" onclick="navigateTo('people')">Find people</button>
+                <button type="button" data-nav="role-select" onclick="navigateTo('role-select')">Switch role</button>
+                <button type="button" data-nav="owner" id="nav-btn-owner" class="hidden" onclick="navigateTo('owner')">Owner</button>
+                <button type="button" data-nav="revenue" id="nav-btn-revenue" class="hidden" onclick="navigateTo('revenue')">Revenue</button>
+            </nav>
+            <div id="nav-account-area" class="account"></div>
+        </div>
+        <nav id="mobile-nav-links" class="subnav hidden" aria-label="Main, compact">
+            <button type="button" data-nav="offers" onclick="navigateTo('marketplace', 'offers')">Offers</button>
+            <button type="button" data-nav="wants" onclick="navigateTo('marketplace', 'wants')">Creators</button>
+            <button type="button" data-nav="my-listings" onclick="navigateTo('my-listings')">My listings</button>
+            <button type="button" data-nav="people" onclick="navigateTo('people')">People</button>
+            <button type="button" data-nav="role-select" onclick="navigateTo('role-select')">Switch role</button>
+            <button type="button" data-nav="owner" id="mobile-nav-btn-owner" class="hidden" onclick="navigateTo('owner')">Owner</button>
+            <button type="button" data-nav="revenue" id="mobile-nav-btn-revenue" class="hidden" onclick="navigateTo('revenue')">Revenue</button>
+        </nav>
+    </header>
+
+    <main id="app-root"></main>
+
+    <footer class="site-footer">
+        <div>
+            <p>Responsors, the direct sponsorship marketplace for YouTubers and brands. Listings expire automatically.</p>
+            <nav aria-label="Legal">
+                <button type="button" class="link" onclick="openLegalPage('terms')">Terms and disclaimer</button>
+                <button type="button" class="link" onclick="openLegalPage('privacy')">Privacy policy</button>
+            </nav>
+        </div>
+    </footer>
+
+    <div id="google-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="dialog">
+            <header>
+                <div>
+                    <h2 id="auth-title">Welcome to Responsors</h2>
+                    <p class="small muted">Use a Responsors password, <strong>not</strong> your Gmail or Google password.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closeGoogleModal()">Close</button>
+            </header>
+            <div class="seg">
+                <button type="button" id="auth-mode-login-btn" aria-pressed="true" onclick="setAuthMode('login')">Log in</button>
+                <button type="button" id="auth-mode-signup-btn" aria-pressed="false" onclick="setAuthMode('signup')">Create account</button>
+            </div>
+            <p id="auth-mode-helper" class="small muted"></p>
+            <form class="form" onsubmit="handleCustomGoogleSubmit(event)">
+                <div class="field">
+                    <label for="custom-google-email">Email</label>
+                    <input class="input" id="custom-google-email" type="email" required autocomplete="email" placeholder="you@gmail.com">
+                </div>
+                <div class="field">
+                    <label for="auth-password-input">Password</label>
+                    <div class="affix">
+                        <input class="input has-tail" id="auth-password-input" type="password" required minlength="6" oninput="updatePasswordStrengthMeter()" placeholder="At least 6 characters">
+                        <button type="button" id="auth-eye-icon" class="btn btn-ghost btn-sm tail" onclick="togglePasswordVisibility('auth-password-input', 'auth-eye-icon')">Show</button>
+                    </div>
+                </div>
+                <div class="actions" style="justify-content:space-between;align-items:center">
+                    <span id="password-strength-label" class="small muted"></span>
+                    <button type="button" class="link small" onclick="generateStrongPassword()">Generate a strong password</button>
+                </div>
+                <div id="signup-legal-consent-wrapper" class="hidden">
+                    <label class="check">
+                        <input id="signup-legal-checkbox" type="checkbox">
+                        <span>I agree to the <button type="button" class="link" onclick="closeGoogleModal(); openLegalPage('terms')">Terms and disclaimer</button> and <button type="button" class="link" onclick="closeGoogleModal(); openLegalPage('privacy')">Privacy policy</button>, and understand Responsors is not liable for deals or disputes between users.</span>
+                    </label>
+                </div>
+                <button id="auth-submit-btn" type="submit" class="btn btn-primary btn-block">Log in</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="payment-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+        <div class="dialog">
+            <header>
+                <div>
+                    <h2 id="pay-title">Checkout</h2>
+                    <p class="small muted">Pay to publish your listing.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="closePaymentModal()">Close</button>
+            </header>
+            <div id="payment-summary-box" class="plan"></div>
+            <p class="notice notice-warn"><strong>Demo checkout:</strong> no payment is processed and card details are not stored. Do not enter real card numbers.</p>
+            <p class="notice"><strong>Payment stuck?</strong> Every payment gets a reference ID. If money is taken but your listing doesn't go live, open My listings, then Payment help, to finish publishing for free or request a refund.</p>
+            <form class="form" onsubmit="confirmAndPayListing(event)">
+                <div class="pay-methods" role="radiogroup" aria-label="Payment method">
+                    <label><input type="radio" name="pay-method" value="Card" checked onchange="togglePaymentFields('Card')"><span>Card</span></label>
+                    <label><input type="radio" name="pay-method" value="UPI" onchange="togglePaymentFields('UPI')"><span>UPI</span></label>
+                    <label><input type="radio" name="pay-method" value="Google Pay" onchange="togglePaymentFields('Google Pay')"><span>Google Pay</span></label>
+                </div>
+                <div id="payment-method-fields"></div>
+                <button id="pay-submit-btn" type="submit" class="btn btn-primary btn-block">Pay and publish</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/addons.js"></script>
+    <script src="js/spatial.js"></script>
+    <script src="js/bg.js"></script>
+</body>
+</html>
